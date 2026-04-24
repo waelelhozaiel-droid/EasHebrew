@@ -1,0 +1,22 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "practice_events",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "teacherUid", "order": "ASCENDING" },
+        { "fieldPath": "classCode", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "practice_events",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "teacherUid", "order": "ASCENDING" },
+        { "fieldPath": "classCode", "order": "ASCENDING" },
+        { "fieldPath": "studentName", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}
