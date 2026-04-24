@@ -1,5 +1,113 @@
 <resources>
-    <string name="app_name">wael</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="app_name">EasHebrew</string>
+    <string name="app_title">לימוד עברית</string>
+    <string name="tab_home">בית</string>
+    <string name="tab_learning">לימוד</string>
+    <string name="tab_practice">תרגול</string>
+    <string name="tab_teacher">מורה</string>
+
+    <string name="home_title">דף הבית</string>
+    <string name="home_body">כאן אפשר לנקות את משימת התלמיד הנוכחית ולהזין שם וקוד משימה חדשים (למשל כיתה אחרת או מורה אחרת).</string>
+    <string name="home_clear_mission">ניקוי משימה והזנת קוד חדש</string>
+
+    <string name="practice_pick_level">כיתה ג׳ — דקדוק בעברית (לא דוברי עברית שפת אם). תרגול באותיות עם ניקוד בלבד. לכל רמה 6 שאלות.</string>
+    <string name="practice_level_1">רמה 1 — אותיות שונות, אותו ניקוד (פתח/קמץ/סגול/צירי): מזהים אות לפי צליל</string>
+    <string name="practice_level_2">רמה 2 — שני כפתורים: אותה אות וניקוד שונה; שני כפתורים: אותיות אחרות עם הניקוד של השאלה (ז׳–נ׳)</string>
+    <string name="practice_level_3">רמה 3 — אותה אות, ניקוד שונה (קשה): ס׳–פ׳ + חטפים על ה׳ + דגוש בבג״ד כפ״ת + הבדלים עדינים</string>
+    <string name="practice_question_progress">שאלה %1$d מתוך %2$d · רמה %3$d</string>
+    <string name="practice_mode_listen">האפליקציה משמיעה צליל — האזינו ובחרו. ברמה 1: ארבע אותיות שונות עם אותו ניקוד. ברמה 2: שני כפתורים עם אותה אות וניקוד שונה (רק אחד נכון), ושני כפתורים עם אותיות אחרות אבל עם הניקוד של השאלה. ברמה 3: אותה אות בכל הכפתורים, ניקוד שונה. אין הקלטת קול; אפשר להשמיע שוב.</string>
+    <string name="practice_play_again">השמע שוב</string>
+    <string name="practice_feedback_emoji_correct">⭐</string>
+    <string name="practice_feedback_emoji_wrong">💡</string>
+    <string name="practice_feedback_correct_title">נכון!</string>
+    <string name="practice_feedback_correct_hint">מצוין! אותה אות — רק הניקוד משנה את הצליל. נמשיך?</string>
+    <string name="practice_feedback_wrong_title">לא נכון</string>
+    <string name="practice_feedback_wrong_hint">הצורה הנכונה: %1$s\nהשוו לניקוד על האות. לחצו «השמע שוב» אם צריך לשמוע שוב מהאפליקציה.</string>
+    <string name="practice_tts_bravo">מצוין!</string>
+    <string name="practice_next">המשך</string>
+    <string name="practice_finish">סיום סיבוב</string>
+    <string name="practice_summary">סיימת רמה %1$d\nנכונות: %2$d מתוך %3$d</string>
+    <string name="practice_again">תרגול נוסף</string>
+
+    <!-- מורה — Firebase Auth -->
+    <string name="teacher_auth_title">כניסת מורים</string>
+    <string name="teacher_auth_subtitle_tab">התחברות: אימייל וסיסמה. הרשמה: נדרש קוד רכישה תקף.</string>
+    <string name="teacher_signed_in_title">מחוברים כמורה</string>
+    <string name="teacher_signed_in_message">%1$s</string>
+    <string name="teacher_signed_in_line">%1$s\n%2$s</string>
+    <string name="teacher_login">התחברות</string>
+    <string name="teacher_register">הרשמה</string>
+    <string name="teacher_display_name_hint">שם להצגה (אופציונלי)</string>
+    <string name="teacher_email_hint">אימייל</string>
+    <string name="teacher_password_hint">סיסמה</string>
+    <string name="teacher_confirm_password_hint">אימות סיסמה</string>
+    <string name="teacher_purchase_code_hint">קוד רכישה</string>
+    <string name="teacher_error_purchase_code_required">נא להזין קוד רכישה</string>
+    <string name="teacher_error_purchase_code_invalid">קוד הרכישה שגוי</string>
+    <string name="teacher_login_submit">התחברות</string>
+    <string name="teacher_register_submit">הרשמה כמורה</string>
+    <string name="teacher_logout">התנתקות</string>
+    <string name="teacher_error_email_required">נא להזין אימייל</string>
+    <string name="teacher_error_email_invalid">אימייל לא תקין</string>
+    <string name="teacher_error_password_required">נא להזין סיסמה</string>
+    <string name="teacher_error_password_short">לפחות 6 תווים</string>
+    <string name="teacher_error_password_mismatch">הסיסמאות אינן תואמות</string>
+    <string name="teacher_error_weak_password">סיסמה חלשה מדי</string>
+    <string name="teacher_error_invalid_credentials">אימייל או סיסמה שגויים</string>
+    <string name="teacher_error_user_not_found">משתמש לא נמצא</string>
+    <string name="teacher_error_email_in_use">כתובת האימייל כבר רשומה</string>
+    <string name="teacher_error_unknown">שגיאה בהתחברות. נסו שוב.</string>
+    <string name="teacher_error_generic">שגיאה: %1$s</string>
+
+    <string name="teacher_section_task_codes">קודים למשימות</string>
+    <string name="teacher_section_task_codes_hint">נוצר קוד מספרי בן 6 ספרות (קל לזכירה). המערכת בודקת שאין כפילות לפני השמירה.</string>
+    <string name="teacher_new_code_label_hint">שם המשימה (למשל: תרגול ניקוד)</string>
+    <string name="teacher_create_code">צור קוד משימה</string>
+    <string name="teacher_default_task_label">משימה</string>
+    <string name="teacher_create_code_success">נוצר קוד: %1$s — העבירו לתלמידים.</string>
+    <string name="teacher_create_code_failed">לא ניתן ליצור קוד. נסו שוב.</string>
+    <string name="teacher_codes_empty">עדיין אין קודים. צרו קוד משימה למעלה.</string>
+    <string name="teacher_codes_load_error">שגיאה בטעינת הקודים. בדקו חיבור וכללי Firestore.</string>
+    <string name="teacher_new_code_label_long">שם המשימה ארוך מדי (עד 120 תווים)</string>
+    <string name="teacher_section_stats">סטטיסטיקה לפי משימה</string>
+    <string name="teacher_stats_flow_hint">הזינו את קוד המשימה (מספר) ולחצו «הצג סטטיסטיקה» — יוצגו כל התלמידים שהשתמשו בקוד (לפי השם שהזינו בכניסה).</string>
+    <string name="teacher_stats_class_hint">קוד משימה (מספר)</string>
+    <string name="teacher_stats_show">הצג סטטיסטיקה</string>
+    <string name="teacher_stats_error_code">נא להזין קוד מספרי</string>
+    <string name="teacher_stats_wrong_code">הקוד לא קיים או אינו שלכם</string>
+    <string name="teacher_stats_load_error">שגיאה בטעינת הנתונים. אם זו הפעם הראשונה בשאילתה — ייתכן שצריך אינדקס ב-Firestore (הקונסול יציע קישור).</string>
+    <string name="teacher_stats_empty_class">לא נמצאה פעילות לקוד המשימה הזה.</string>
+    <string name="teacher_stats_class_header">קוד משימה: %1$s</string>
+    <string name="teacher_stats_students_count">תלמידים עם פעילות: %1$d</string>
+    <string name="teacher_stats_student_block">תלמיד: %1$s</string>
+    <string name="teacher_stats_unknown_student">(ללא שם)</string>
+    <string name="teacher_stats_truncated">הוצגו עד %1$d אירועים; אם יש הרבה פעילות ייתכן שחלק מהנתונים לא מופיעים.</string>
+    <string name="teacher_stats_section_practice">תרגול</string>
+    <string name="teacher_stats_section_learning">לימוד</string>
+    <string name="teacher_stats_section_empty">אין רישומים.</string>
+    <string name="teacher_stats_practice_total">סה״כ ניסיונות בתרגול: %1$d</string>
+    <string name="teacher_stats_learning_total">סה״כ פעולות בלימוד: %1$d</string>
+    <string name="teacher_stats_by_focus">לפי צורה (מילה / אות):</string>
+    <string name="teacher_stats_attempts">ניסיונות</string>
+    <string name="teacher_stats_correct_count">נכון: %1$d</string>
+
+    <string name="welcome_title">ברוכים הבאים ל־EasHebrew</string>
+    <string name="welcome_body">אפליקציה ללימוד ותרגול עברית עם ניקוד.\n\nלחצו «המשך כתלמיד», הזינו את השם שלכם ואת קוד המשימה שקיבלתם מהמורה — ואז תוכלו ללמוד ולתרגל.</string>
+    <string name="welcome_continue_student">המשך כתלמיד</string>
+    <string name="welcome_teacher_entry">כניסת מורה</string>
+
+    <string name="student_gate_title">כניסת תלמיד</string>
+    <string name="student_gate_subtitle">הזינו את השם שיוצג למורה ואת קוד המשימה שקיבלתם.</string>
+    <string name="student_gate_name_hint">שם תלמיד</string>
+    <string name="student_gate_code_hint">קוד משימה (מספר מהמורה)</string>
+    <string name="student_gate_submit">כניסה ללימוד ותרגול</string>
+    <string name="student_gate_error_name">נא להזין שם</string>
+    <string name="student_gate_error_name_long">שם ארוך מדי</string>
+    <string name="student_gate_error_code">נא להזין קוד</string>
+    <string name="student_gate_error_code_invalid">קוד לא תקין</string>
+    <string name="student_gate_error_code_unknown">הקוד לא נמצא. בדקו עם המורה.</string>
+    <string name="student_gate_error_code_inactive">הקוד אינו פעיל.</string>
+    <string name="student_gate_error_network">בעיית רשת או הרשאות Firestore.</string>
+
+    <string name="menu_change_student">החלפת תלמיד / יציאה</string>
 </resources>

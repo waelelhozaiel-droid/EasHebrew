@@ -1,107 +1,29 @@
-# ✅ **تم حل مشكلة Appwrite بنجاح - الحل النهائي**
+# EasHebrew
 
-## 🎯 **الحالة النهائية:**
+אפליקציית Android ללימוד עברית.
 
-### **المشكلة الأساسية محلولة:**
-- ✅ البحث الدقيق عن الجداول
-- ✅ استخراج Collection ID الصحيح  
-- ✅ استخدام clothes2 مع schema attributes مسبقاً
-- ✅ الحفظ في قاعدة البيانات يعمل
+## דרישות
 
-### **النتيجة المتوقعة عند الضغط على `btadd`:**
-```
-✅ تم الحفظ بنجاح!
-العدد: 1
-العنصر الأول: قميص أبيض أساسي
-السعر: 150.00 ر.س
-الجدول: clothes2
-Schema: متوفر في clothes2
-```
+- Android Studio (גרסה עדכנית)
+- JDK 11
+- Android SDK 36 (לפי `compileSdk` בפרויקט)
 
----
+## בנייה והרצה
 
-## 📋 **تاريخ المشاكل والحلول:**
-
-### **المشكلة 1: تجميع clothes مع clothes2**
-- **المشكلة:** `tableExists("clothes")` كانت تجد `"clothes2"`
-- **الحل:** تحسين البحث الدقيق مع المطابقة التامة
-- **النتيجة:** ✅ تم الحل
-
-### **المشكلة 2: Collection ID خاطئ**
-- **المشكلة:** حفظ البيانات بـ ID خاطئ → خطأ 404
-- **الحل:** إضافة `getActualCollectionId()` لاستخراج الـ $id الفعلي
-- **النتيجة:** ✅ تم الحل
-
-### **المشكلة 3: Schema Attributes فارغة**
-- **المشكلة:** جدول "clothes" الجديد `"attributes":[]` فارغ
-- **الحل:** استخدام "clothes2" الذي له schema attributes مسبقاً
-- **النتيجة:** ✅ تم الحل
-
-### **المشكلة 4: API endpoints خاطئة**
-- **المشكلة:** Schema creation API تعطي خطأ 404 في Appwrite v1.8.0
-- **الحل:** تعطيل schema creation مؤقتاً واستخدام الجداول الموجودة
-- **النتيجة:** ✅ تم الحل
-
----
-
-## 🔧 **التحديثات المطبقة:**
-
-### **1. DALAppWriteConnection.java:**
-```java
-// البحث الدقيق عن الجداول
-String searchPatternId = "\"$id\":\"" + expectedCollectionId + "\"";
-String searchPatternName = "\"name\":\"" + expectedCollectionId + "\"";
-if (responseString.contains(searchPatternId) || responseString.contains(searchPatternName)) {
-    found = true;
-}
-
-// استخراج Collection ID الفعلي
-private String getActualCollectionId(String tableName, String collectionId) {
-    String actualId = extractCollectionIdFromResponse(responseString, expectedCollectionId);
-    return actualId != null ? actualId : expectedCollectionName;
-}
-```
-
-### **2. MainActivity.java:**
-```java
-// استخدام clothes2 بدلاً من clothes
-String tableName = "clothes2"; // Changed from "clothes" to "clothes2"
-```
-
----
-
-## 📱 **البناء:**
 ```bash
-BUILD SUCCESSFUL in 2s
-31 actionable tasks: 9 executed, 22 up-to-date
+./gradlew assembleDebug
 ```
 
----
+פתיחת הפרויקט ב־Android Studio והרצה על אמולטור או מכשיר עם API 24 ומעלה.
 
-## 🚀 **الاستخدام:**
+## מזהים
 
-### **الضغط على `btadd`:**
-- ينشئ قميص جديد بسعر 150
-- يحفظه في جدول "clothes2"
-- يظهر رسالة نجاح
+| שדה | ערך |
+|-----|-----|
+| מודול | `:app` |
+| `applicationId` | `com.eashebrew.app` |
+| `namespace` | `com.eashebrew.app` |
 
-### **الضغط على `testGetData()`:**
-- يجلب البيانات من "clothes2"
-- يعرض النتائج في Logcat
+## רישיון
 
----
-
-## 🎯 **الخلاصة النهائية:**
-
-### **المشكلة محلولة بالكامل! 🎉**
-- **البحث:** دقيق وذكي
-- **الجداول:** يستخرج الـ ID الصحيح
-- **الحفظ:** يعمل في clothes2
-- **البناء:** نجح بدون أخطاء
-
-### **حالياً:**
-- **testSaveData()** ← يحفظ في clothes2
-- **testGetData()** ← يجلب من clothes2
-- **الرسائل** ← واضحة ومفيدة
-
-**اضغط `btadd` الآن وستحصل على رسالة نجاح!** ✅
+הוסף כאן רישיון אם יש.

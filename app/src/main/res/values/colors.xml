@@ -2,27 +2,48 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    
-    <!-- ألوان النصوص -->
-    <color name="text_primary">#FF212121</color>          <!-- نص أساسي -->
-    <color name="text_secondary">#FF757575</color>       <!-- نص ثانوي -->
-    
-    <!-- ألوان الملابس -->
-    <color name="price_color">#FF2196F3</color>         <!-- لون السعر (أزرق) -->
-    <color name="category_economical">#FF4CAF50</color>   <!-- اقتصادي (أخضر) -->
-    <color name="category_average">#FF2196F3</color>     <!-- متوسط (أزرق) -->
-    <color name="category_high">#FFFF9800</color>        <!-- مرتفع (برتقالي) -->
-    <color name="category_luxury">#FFF44336</color>      <!-- فاخر (أحمر) -->
-    
-    <!-- ألوان إضافية -->
-    <color name="success">#FF4CAF50</color>              <!-- نجاح -->
-    <color name="error">#FFF44336</color>                <!-- خطأ -->
-    <color name="warning">#FFFF9800</color>              <!-- تحذير -->
-    <color name="info">#FF2196F3</color>                  <!-- معلومات -->
-    
-    <!-- خلفية -->
-    <color name="background">#FFF5F5F5</color>           <!-- خلفية فاتحة -->
-    <color name="surface">#FFFFFFFF</color>               <!-- سطح (البطاقات) -->
-    <color name="divider">#FFEEEEEE</color>               <!-- فاصل -->
-    
+
+    <color name="text_primary">#FF212121</color>
+    <color name="text_secondary">#FF757575</color>
+
+    <color name="price_color">#FF2196F3</color>
+    <color name="category_economical">#FF4CAF50</color>
+    <color name="category_average">#FF2196F3</color>
+    <color name="category_high">#FFFF9800</color>
+    <color name="category_luxury">#FFF44336</color>
+
+    <color name="success">#FF4CAF50</color>
+    <color name="error">#FFF44336</color>
+    <color name="warning">#FFFF9800</color>
+    <color name="info">#FF2196F3</color>
+
+    <color name="background">#FFF5F5F5</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="divider">#FFEEEEEE</color>
+
+    <color name="header_primary">#FF1B5E20</color>
+    <color name="bottom_bar_bg">#FFE8F5E9</color>
+    <color name="bottom_tab_selected">#FF2E7D32</color>
+    <color name="bottom_tab_unselected">#FF81C784</color>
+
+    <color name="feedback_scrim">#99000000</color>
+    <color name="feedback_correct_card">#FFE8F5E9</color>
+    <color name="feedback_wrong_card">#FFFFF3E0</color>
+    <color name="feedback_correct_title">#FF1B5E20</color>
+    <color name="feedback_wrong_title">#FFE65100</color>
+
+    <!-- תרגול — עיצוב לילדים קטנים -->
+    <color name="kid_practice_bg">#FFFFF8E1</color>
+    <color name="kid_card_surface">#FFFFFFFF</color>
+    <color name="kid_bubble_fill">#FFE1F5FE</color>
+    <color name="kid_progress_pill">#FFFFCC80</color>
+    <color name="kid_level_1_btn">#FF81C784</color>
+    <color name="kid_level_2_btn">#FF64B5F6</color>
+    <color name="kid_level_3_btn">#FFFF8A65</color>
+    <color name="kid_play_btn">#FFFFB74D</color>
+    <color name="kid_option_a">#FFFFCDD2</color>
+    <color name="kid_option_b">#FFC8E6C9</color>
+    <color name="kid_option_c">#FFBBDEFB</color>
+    <color name="kid_option_d">#FFE1BEE7</color>
+    <color name="kid_next_btn">#FFA5D6A7</color>
 </resources>

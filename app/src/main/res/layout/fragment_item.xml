@@ -12,7 +12,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="100dp"
+            android:paddingTop="56dp"
             android:paddingHorizontal="20dp"
             android:orientation="horizontal">
 
@@ -105,7 +105,6 @@
                 android:layout_width="0dp"
                 android:layout_height="80dp"
                 android:layout_weight="1"
-                android:onClick="draw"
                 app:cardBackgroundColor="@color/black"
                 >
 
@@ -178,6 +177,16 @@
 
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
+
+
+
+
+
+
+
+
+
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

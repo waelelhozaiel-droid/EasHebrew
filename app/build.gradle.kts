@@ -1,13 +1,14 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("com.google.gms.google-services")
 }
 
 android {
-    namespace = "com.example.wael"
+    namespace = "com.eashebrew.app"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.wael"
+        applicationId = "com.eashebrew.app"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -34,22 +35,12 @@ android {
 dependencies {
     implementation(libs.appcompat)
     implementation(libs.material)
-    implementation(libs.constraintlayout)
-
-    // JSON handling
-    implementation("com.google.code.gson:gson:2.10.1")
-
-    // Java SDK for Appwrite (Alternative from GitHub) - Temporarily removed
-    // implementation("online.bingzi:sdk-for-java:0.8")
-    
-    // Glide for image loading
-    implementation("com.github.bumptech.glide:glide:4.16.0")
-    
-    // OkHttp for network requests
-    implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation(libs.activity)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
+    implementation(platform("com.google.firebase:firebase-bom:34.12.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
 }

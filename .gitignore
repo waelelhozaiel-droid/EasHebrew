@@ -13,3 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# מפתח שירות Firebase (סקריפט seed בלבד)
+scripts/seed-teacher-codes/serviceAccountKey.json
+**/serviceAccountKey.json
