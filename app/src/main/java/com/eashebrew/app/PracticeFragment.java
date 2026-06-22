@@ -14,14 +14,17 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
+import com.eashebrew.app.model.LessonResult;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -63,6 +66,11 @@ public class PracticeFragment extends Fragment {
     private TextView tvFeedbackTitle;
     private TextView tvFeedbackHint;
     private @Nullable Runnable dismissFeedbackRunnable;
+
+    /** true عندما يكون الطالب داخل الاختبار أو صفحة الملخص (وليس في قائمة المستويات) */
+    private boolean inQuiz = false;
+
+    private OnBackPressedCallback backCallback;
 
     @Nullable
     @Override
@@ -107,6 +115,22 @@ public class PracticeFragment extends Fragment {
             b.setOnClickListener(this::onOptionClicked);
         }
 
+        backCallback = new OnBackPressedCallback(false) {
+            @Override
+            public void handleOnBackPressed() {
+                if (overlayAnswerFeedback != null &&
+                        overlayAnswerFeedback.getVisibility() == View.VISIBLE) {
+                    if (dismissFeedbackRunnable != null) {
+                        handler.removeCallbacks(dismissFeedbackRunnable);
+                    }
+                    hideAnswerFeedbackOverlay();
+                } else {
+                    backToLevelPicker();
+                }
+            }
+        };
+        requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), backCallback);
+
         initTts();
         return root;
     }
@@ -145,6 +169,7 @@ public class PracticeFragment extends Fragment {
         groupPickLevel.setVisibility(View.GONE);
         cardSummaryWrap.setVisibility(View.GONE);
         cardQuizWrap.setVisibility(View.VISIBLE);
+        setInQuiz(true);
         showCurrentQuestion();
     }
 
@@ -153,6 +178,14 @@ public class PracticeFragment extends Fragment {
         cardQuizWrap.setVisibility(View.GONE);
         groupPickLevel.setVisibility(View.VISIBLE);
         answered = false;
+        setInQuiz(false);
+    }
+
+    private void setInQuiz(boolean active) {
+        inQuiz = active;
+        if (backCallback != null) {
+            backCallback.setEnabled(active);
+        }
     }
 
     private void showCurrentQuestion() {
@@ -191,7 +224,7 @@ public class PracticeFragment extends Fragment {
         if (getContext() != null) {
             PracticeAnalytics.report(
                     requireContext(),
-                    FirestoreCollections.MODE_PRACTICE,
+                    AppwriteCollections.MODE_PRACTICE,
                     level,
                     currentWord != null ? currentWord : "",
                     correct);
@@ -326,6 +359,35 @@ public class PracticeFragment extends Fragment {
         groupSummary.setVisibility(View.VISIBLE);
         cardSummaryWrap.setVisibility(View.VISIBLE);
         tvSummary.setText(getString(R.string.practice_summary, level, score, QUESTIONS_PER_LEVEL));
+        setInQuiz(true);
+
+        // حفظ نتيجة الدرس في Appwrite
+        saveLessonResultToAppwrite();
+    }
+
+    /** يحفظ نتيجة جلسة التدريب الحالية في جدول lesson_results */
+    private void saveLessonResultToAppwrite() {
+        if (getContext() == null) return;
+
+        String studentName = StudentSession.getStudentDisplayName(requireContext());
+        String classCodeId = StudentSession.getClassCode(requireContext());
+        String teacherId   = StudentSession.getTeacherUid(requireContext());
+
+        if (studentName == null || classCodeId == null || teacherId == null) return;
+
+        LessonResult result = new LessonResult(
+                null,
+                studentName,
+                classCodeId,
+                teacherId,
+                AppwriteCollections.MODE_PRACTICE,
+                level,
+                score,
+                QUESTIONS_PER_LEVEL,
+                Instant.now().toString()
+        );
+
+        new AppwriteRepository().saveLessonResult(result, null);
     }
 
     @Override

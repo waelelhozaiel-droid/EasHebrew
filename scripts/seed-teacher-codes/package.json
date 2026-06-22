@@ -1,9 +1,0 @@
-{
-  "name": "seed-teacher-codes",
-  "private": true,
-  "description": "חד-פעמי: יוצר ב-Firestore את קולקציית קודי הרכישה עם 5 קודים",
-  "type": "commonjs",
-  "dependencies": {
-    "firebase-admin": "^13.5.0"
-  }
-}

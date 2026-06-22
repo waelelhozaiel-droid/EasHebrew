@@ -6,16 +6,7 @@
     <color name="text_primary">#FF212121</color>
     <color name="text_secondary">#FF757575</color>
 
-    <color name="price_color">#FF2196F3</color>
-    <color name="category_economical">#FF4CAF50</color>
-    <color name="category_average">#FF2196F3</color>
-    <color name="category_high">#FFFF9800</color>
-    <color name="category_luxury">#FFF44336</color>
-
-    <color name="success">#FF4CAF50</color>
-    <color name="error">#FFF44336</color>
     <color name="warning">#FFFF9800</color>
-    <color name="info">#FF2196F3</color>
 
     <color name="background">#FFF5F5F5</color>
     <color name="surface">#FFFFFFFF</color>
@@ -24,7 +15,6 @@
     <color name="header_primary">#FF1B5E20</color>
     <color name="bottom_bar_bg">#FFE8F5E9</color>
     <color name="bottom_tab_selected">#FF2E7D32</color>
-    <color name="bottom_tab_unselected">#FF81C784</color>
 
     <color name="feedback_scrim">#99000000</color>
     <color name="feedback_correct_card">#FFE8F5E9</color>

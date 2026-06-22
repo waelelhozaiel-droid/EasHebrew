@@ -100,7 +100,7 @@ public class ItemFragment extends Fragment {
                 if (getContext() != null) {
                     PracticeAnalytics.report(
                             requireContext(),
-                            FirestoreCollections.MODE_LEARNING,
+                            AppwriteCollections.MODE_LEARNING,
                             -1,
                             letter,
                             true);
@@ -220,7 +220,7 @@ public class ItemFragment extends Fragment {
                     if (getContext() != null) {
                         PracticeAnalytics.report(
                                 requireContext(),
-                                FirestoreCollections.MODE_LEARNING,
+                                AppwriteCollections.MODE_LEARNING,
                                 -1,
                                 letterWithNikud,
                                 true);

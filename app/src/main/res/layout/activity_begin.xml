@@ -7,19 +7,22 @@
     android:orientation="vertical"
     tools:context=".BeginActivity">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/top_toolbar"
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/header_primary"
-        android:elevation="4dp"
-        android:minHeight="?attr/actionBarSize"
-        android:paddingStart="28dp"
-        android:paddingTop="0dp"
-        android:paddingEnd="28dp"
-        android:paddingBottom="24dp"
-        app:title="@string/app_title"
-        app:titleTextColor="@color/white" />
+        android:fitsSystemWindows="true">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/top_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/header_primary"
+            app:title="@string/app_title"
+            app:titleTextColor="@color/white" />
+
+    </com.google.android.material.appbar.AppBarLayout>
 
     <FrameLayout
         android:id="@+id/fragment_container"
@@ -34,6 +37,7 @@
         android:layout_height="wrap_content"
         android:background="@color/bottom_bar_bg"
         android:elevation="10dp"
+        android:fitsSystemWindows="true"
         android:orientation="horizontal"
         android:paddingStart="8dp"
         android:paddingTop="12dp"

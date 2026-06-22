@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
         android:id="@+id/action_change_student"
+        android:icon="@drawable/ic_exit"
         android:title="@string/menu_change_student"
-        app:showAsAction="never" />
+        app:showAsAction="always" />
 </menu>

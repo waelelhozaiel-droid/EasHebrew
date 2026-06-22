@@ -3,8 +3,10 @@ package com.eashebrew.app;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.TypedValue;
+import android.view.View;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -146,6 +148,20 @@ public class BeginActivity extends AppCompatActivity {
         btnPractice.setOnClickListener(v -> showTab(TAB_PRACTICE));
         btnTeacher.setOnClickListener(v -> showTab(TAB_TEACHER));
 
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (bypassStudentGate) {
+                    // المعلم: العودة لشاشة الترحيب
+                    startActivity(new Intent(BeginActivity.this, WelcomeActivity.class)
+                            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+                    finish();
+                } else {
+                    // الطالب: لا شيء (البقاء في التطبيق)
+                }
+            }
+        });
+
         MaterialToolbar toolbar = findViewById(R.id.top_toolbar);
         toolbar.inflateMenu(R.menu.menu_begin);
         toolbar.setOnMenuItemClickListener(item -> {
@@ -188,26 +204,16 @@ public class BeginActivity extends AppCompatActivity {
     }
 
     private void applyEdgeToEdgeInsets() {
-        float density = getResources().getDisplayMetrics().density;
-        int gapBelowStatus = Math.round(24 * density);
-
-        MaterialToolbar toolbar = findViewById(R.id.top_toolbar);
-        ViewCompat.setOnApplyWindowInsetsListener(toolbar, (v, windowInsets) -> {
-            Insets bars = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars());
-            int bottom = (int) TypedValue.applyDimension(
-                    TypedValue.COMPLEX_UNIT_DIP, 24, getResources().getDisplayMetrics());
-            v.setPadding(v.getPaddingStart(), bars.top + gapBelowStatus, v.getPaddingEnd(), bottom);
-            return windowInsets;
-        });
-
-        final int barPadH = (int) TypedValue.applyDimension(
-                TypedValue.COMPLEX_UNIT_DIP, 16, getResources().getDisplayMetrics());
-        final int barPadV = (int) TypedValue.applyDimension(
-                TypedValue.COMPLEX_UNIT_DIP, 12, getResources().getDisplayMetrics());
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.bottom_bar), (v, windowInsets) -> {
+        // AppBarLayout + fitsSystemWindows handles the status bar automatically.
+        // We only need to handle the navigation bar inset for the bottom bar.
+        View bottomBar = findViewById(R.id.bottom_bar);
+        int padH = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 8,
+                getResources().getDisplayMetrics());
+        int padV = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 12,
+                getResources().getDisplayMetrics());
+        ViewCompat.setOnApplyWindowInsetsListener(bottomBar, (v, windowInsets) -> {
             Insets nav = windowInsets.getInsets(WindowInsetsCompat.Type.navigationBars());
-            v.setPadding(barPadH, barPadV, barPadH, barPadV + nav.bottom);
+            v.setPadding(padH, padV, padH, padV + nav.bottom);
             return windowInsets;
         });
     }

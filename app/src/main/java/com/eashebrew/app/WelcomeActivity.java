@@ -3,6 +3,7 @@ package com.eashebrew.app;
 import android.content.Intent;
 import android.os.Bundle;
 
+import androidx.activity.EdgeToEdge;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -12,6 +13,7 @@ public class WelcomeActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
+        EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
         if (StudentSession.hasSession(this)) {
             startActivity(new Intent(this, BeginActivity.class)
@@ -28,7 +30,6 @@ public class WelcomeActivity extends AppCompatActivity {
             i.putExtra(BeginActivity.EXTRA_BYPASS_STUDENT_GATE, true);
             i.putExtra(BeginActivity.EXTRA_OPEN_TEACHER_TAB, true);
             startActivity(i);
-            finish();
         });
     }
 }
